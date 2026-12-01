@@ -183,3 +183,54 @@ CREATE TABLE DONATION_ITEM(
 
 -- INSERT STATEMENTS
 
+INSERT INTO VOLUNTEER(VolFName, VolLName, VolPhone, VolEmail, VolEmerContName, VolEmerContPhone) VALUES
+('John', 'Doe', '1234567890', 'john.doe@email.com', 'Jane Doe', '0987654321'),
+('Alice', 'Smith', '2345678901', 'alice.smith@email.com', 'Bob Smith', '1098765432');
+
+INSERT INTO V_ROLE(RoleDesc) VALUES
+('Collect'),
+('Sort'),
+('Package'),
+('Distribute');
+
+INSERT INTO CLIENT(ClientFName, ClientLName, ClientDOB, ClientPhoneNum, ClientAddUnit, ClientAddStreet, ClientAddCity, ClientAddState, ClientAddZIP, ClientHouseholdSize, ClientRegDate) VALUES
+('Michael', 'Johnson', '1985-03-15', '3456789012', 'Apt 1', '123 Main St', 'Anytown', 'OK', '12345', 4, '2023-01-01'),
+('Emily', 'Davis', '1990-07-22', '4567890123', NULL, '456 Oak Ave', 'Othertown', 'TX', '67890', 2, '2023-01-01');
+
+INSERT INTO DIS_EVENT(EventName, EventLocUnit, EventLocStreet, EventLocCity, EventLocState, EventLocZIP, EventDate, EventStartT, EventEndT) VALUES
+('Food Drive', 'Suite 100', '789 Pine Rd', 'Sometown', 'OK', '54321', '2026-02-15', '10:00:00', '14:00:00'),
+('Community Meal', NULL, '321 Maple St', 'Yourtown', 'TX', '98765', '2026-03-10', '12:00:00', '16:00:00');
+
+INSERT INTO PACKAGE_TYPE(PackageName, PackageDesc, PackageIntendHouseSize) VALUES
+('Single Adult Package','Package for a single adult household.', 1),
+('Family of 4 Package', 'Package for a family of 4 household.', 4),
+('Emergency Package', 'Package for emergency situations with essential items for 2 people.', 2);
+
+INSERT INTO ITEM(ItemName, ItemCategory, ItemUnitType, ItemQOH) VALUES
+('Canned Beans', 'Canned Goods', 'Cans', 100),
+('Rice', 'Grains', 'Pounds', 200),
+('Pasta', 'Grains', 'Pounds', 150),
+('Cereal', 'Breakfast Foods', 'Boxes', 80),
+('Peanut Butter', 'Spreads', 'Jars', 60);
+
+INSERT INTO DONOR(DonorName, DonorType, DonorContName, DonorContPhone) VALUES
+('Hyland Family Farms', 'Farm', 'Mc Donald', '9185672548'),
+('CVS store#8901', 'Grocery Store', 'Anna McRay', '4189254761'),
+('Sams sands', 'Business', 'Sam Jr', '6945327885'),
+('Mr.TaxWriteOff', 'Individual', 'Mr.TaxWriteOff', '9999999999');
+
+INSERT INTO SHIFT(ShiftDate, ShiftHours, RoleID) VALUES
+('2026-12-18', '4', '1'),
+('2026-12-19', '4', '2'),
+('2026-12-20', '4', '3'),
+('2026-12-21', '4', '4');
+
+INSERT INTO ASSIGNMENT(VolunteerID, RoleID) VALUES
+(1,1),
+(1,2),
+(2,4);
+
+INSERT INTO DISTRIBUTION(DistDate, DistNotes, EventID, ClientID, DistCheckOutT, DistNumHousesServed) VALUES
+(''),
+();
+
