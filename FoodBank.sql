@@ -54,8 +54,8 @@ CREATE TABLE DIS_EVENT(
 
 CREATE TABLE PACKAGE_TYPE(
     PackageTypeID           INT AUTO_INCREMENT NOT NULL,
-    PackageName             VARCHAR(50) NOT NULL,
-    PackageDesc             VARCHAR(500),
+    PackageTypeName             VARCHAR(50) NOT NULL,
+    PackageTypeDesc             VARCHAR(500),
     PackageIntendHouseSize  INT NOT NULL CHECK(PackageIntendHouseSize > 0),
 
     PRIMARY KEY(PackageTypeID)
@@ -119,7 +119,6 @@ CREATE TABLE DISTRIBUTION(
     EventID                 INT NOT NULL,
     ClientID                INT NOT NULL,
     DistCheckOutT           TIME DEFAULT(CURRENT_TIMESTAMP),
-    DistNumHousesServed     INT NOT NULL CHECK(DistNumHousesServed > 0),
     
     PRIMARY KEY(DistID),
     FOREIGN KEY(EventID) REFERENCES DIS_EVENT(EventID) ON DELETE RESTRICT,
@@ -132,9 +131,11 @@ CREATE TABLE PACKAGE(
     PackageDesc             VARCHAR(500),
     PackageStatus           VARCHAR(20) NOT NULL,
     PackageTypeID           INT NOT NULL,
-    
+    DistID                  INT,
+
     PRIMARY KEY(PackageID),
-    FOREIGN KEY(PackageTypeID) REFERENCES PACKAGE_TYPE(PackageTypeID) ON DELETE RESTRICT
+    FOREIGN KEY(PackageTypeID) REFERENCES PACKAGE_TYPE(PackageTypeID) ON DELETE RESTRICT,
+    FOREIGN KEY(DistID) REFERENCES DISTRIBUTION(DistID) ON DELETE RESTRICT
 );
 
 CREATE TABLE ITEM_REQUIRED(
@@ -195,14 +196,14 @@ INSERT INTO V_ROLE(RoleDesc) VALUES
 
 INSERT INTO CLIENT(ClientFName, ClientLName, ClientDOB, ClientPhoneNum, ClientAddUnit, ClientAddStreet, ClientAddCity, ClientAddState, ClientAddZIP, ClientHouseholdSize, ClientRegDate) VALUES
 ('Michael', 'Johnson', '1985-03-15', '3456789012', 'Apt 1', '123 Main St', 'Anytown', 'OK', '12345', 4, '2023-01-01'),
-('Emily', 'Davis', '1990-07-22', '4567890123', NULL, '456 Oak Ave', 'Othertown', 'TX', '67890', 2, '2023-01-01');
+('Emily', 'Davis', '1990-07-22', '4567890123', NULL, '456 Oak Ave', 'Othertown', 'TX', '67890', 1, '2023-01-01');
 
 INSERT INTO DIS_EVENT(EventName, EventLocUnit, EventLocStreet, EventLocCity, EventLocState, EventLocZIP, EventDate, EventStartT, EventEndT) VALUES
 ('Food Drive', 'Suite 100', '789 Pine Rd', 'Sometown', 'OK', '54321', '2026-02-15', '10:00:00', '14:00:00'),
 ('Community Meal', NULL, '321 Maple St', 'Yourtown', 'TX', '98765', '2026-03-10', '12:00:00', '16:00:00');
 
-INSERT INTO PACKAGE_TYPE(PackageName, PackageDesc, PackageIntendHouseSize) VALUES
-('Single Adult Package','Package for a single adult household.', 1),
+INSERT INTO PACKAGE_TYPE(PackageTypeName, PackageTypeDesc, PackageIntendHouseSize) VALUES
+('Single Adult Package', 'Package for a single adult household.', 1),
 ('Family of 4 Package', 'Package for a family of 4 household.', 4),
 ('Emergency Package', 'Package for emergency situations with essential items for 2 people.', 2);
 
@@ -230,7 +231,39 @@ INSERT INTO ASSIGNMENT(VolunteerID, RoleID) VALUES
 (1,2),
 (2,4);
 
-INSERT INTO DISTRIBUTION(DistDate, DistNotes, EventID, ClientID, DistCheckOutT, DistNumHousesServed) VALUES
-(''),
-();
+INSERT INTO DISTRIBUTION(DistDate, DistNotes, EventID, ClientID, DistCheckOutT) VALUES
+('2026-02-15','Given a family of 4 package','1','1','12:45:00');
 
+INSERT INTO PACKAGE(PackageAssemDate, PackageDesc, PackageStatus, PackageTypeID, DistID) VALUES
+('2026-01-25', 'Family of 4 package', 'Distributed', '2', '1'),
+('2026-01-25', 'Family of 4 package', 'Ready', '2', NULL),
+('2026-02-26', NULL, 'Assembling', '1', NULL);
+
+INSERT INTO ITEM_REQUIRED(ItemID, ItemReqQty, PackageTypeID) VALUES
+('2', '5', '1'),
+('3', '2', '1'),
+('5', '1', '1'),
+('1', '3', '1'),
+('1', '5', '2'),
+('2', '10', '2'),
+('3', '4', '2'),
+('4', '2', '2'),
+('5', '2', '2');
+
+INSERT INTO ITEM_PACKAGED(ItemID, ItemPackagedQty, PackageID) VALUES
+('1', '5', '1'),
+('2', '10', '1'),
+('3', '4', '1'),
+('4', '2', '1'),
+('5', '2', '1'),
+('1', '5', '2'),
+('2', '10', '2'),
+('3', '4', '2'),
+('4', '2', '2'),
+('5', '2', '2');
+
+INSERT INTO DONATION(DonorID, DonationDate, DonationType, DonationStatus) VALUES
+('2', '2025-12-01', 'Canned Goods - Green Beans', 'Processed');
+
+INSERT INTO DONATION_ITEM(DonationID, ItemID, DonationItemQty, DonationItemExpDate) VALUES
+('1', '1', '80', '2030-10-12');
