@@ -1,6 +1,7 @@
 CREATE DATABASE FOODBANK;
 
 -- TABLE CREATION NO FKS
+
 CREATE TABLE VOLUNTEER(
     VolunteerID             INT AUTO_INCREMENT NOT NULL,
     VolFName                VARCHAR(50) NOT NULL,
@@ -24,15 +25,15 @@ CREATE TABLE CLIENT(
     ClientID                INT AUTO_INCREMENT NOT NULL,
     ClientFName             VARCHAR(50) NOT NULL,
     ClientLName             VARCHAR(50) NOT NULL,
-    ClientDOB               DATE DEFAULT('9999-99-99') NOT NULL,
+    ClientDOB               DATE NOT NULL,
     ClientPhoneNum          CHAR(10),
     ClientAddUnit           VARCHAR(10),
-    ClientAddStreet         VARCHAR(100) ,
+    ClientAddStreet         VARCHAR(100) NOT NULL,
     ClientAddCity           VARCHAR(50) NOT NULL,
     ClientAddState          CHAR(2) NOT NULL,
     ClientAddZIP            CHAR(5) NOT NULL,
-    ClientHouseholdSize     INT DEFAULT(1) NOT NULL CHECK (ClientHouseholdSize > 0 AND ClientHouseholdSize < 20), 
-    ClientRegDate           DATE DEFAULT(CURRENT_DATE),
+    ClientHouseholdSize     INT DEFAULT '1' NOT NULL CHECK (ClientHouseholdSize > 0 AND ClientHouseholdSize < 20), 
+    ClientRegDate           DATE DEFAULT CURRENT_DATE(),
 
     PRIMARY KEY(ClientID)
 );
@@ -54,9 +55,9 @@ CREATE TABLE DIS_EVENT(
 
 CREATE TABLE PACKAGE_TYPE(
     PackageTypeID           INT AUTO_INCREMENT NOT NULL,
-    PackageTypeName             VARCHAR(50) NOT NULL,
-    PackageTypeDesc             VARCHAR(500),
-    PackageIntendHouseSize  INT NOT NULL CHECK(PackageIntendHouseSize > 0),
+    PackageTypeName         VARCHAR(50) NOT NULL,
+    PackageTypeDesc         VARCHAR(500),
+    PackageIntendHouseSize  INT NOT NULL CHECK (PackageIntendHouseSize > 0),
 
     PRIMARY KEY(PackageTypeID)
 );
@@ -82,10 +83,11 @@ CREATE TABLE DONOR(
 );
 
 -- TABLE CREATION W FKS
+
 CREATE TABLE SHIFT(
     ShiftID                 INT AUTO_INCREMENT NOT NULL,
     ShiftDate               DATE NOT NULL,
-    ShiftHours              INT NOT NULL CHECK(ShiftHours > 0),
+    ShiftHours              INT NOT NULL CHECK (ShiftHours > 0),
     RoleID                  INT NOT NULL,
 
     PRIMARY KEY(ShiftID),
@@ -105,7 +107,7 @@ CREATE TABLE ATTENDEE(
     AttendeeID              INT AUTO_INCREMENT NOT NULL,
     ClientID                INT NOT NULL,
     EventID                 INT NOT NULL,
-    AttendeeCheckInT        TIME DEFAULT(CURRENT_TIMESTAMP),
+    AttendeeCheckInT        TIME DEFAULT CURRENT_TIMESTAMP(),
 
     PRIMARY KEY(AttendeeID),
     FOREIGN KEY(ClientID) REFERENCES CLIENT(ClientID) ON DELETE RESTRICT,
@@ -118,7 +120,7 @@ CREATE TABLE DISTRIBUTION(
     DistNotes               VARCHAR(500),
     EventID                 INT NOT NULL,
     ClientID                INT NOT NULL,
-    DistCheckOutT           TIME DEFAULT(CURRENT_TIMESTAMP),
+    DistCheckOutT           TIME DEFAULT CURRENT_TIMESTAMP(),
     
     PRIMARY KEY(DistID),
     FOREIGN KEY(EventID) REFERENCES DIS_EVENT(EventID) ON DELETE RESTRICT,
@@ -142,7 +144,7 @@ CREATE TABLE ITEM_REQUIRED(
     ItemReqID               INT AUTO_INCREMENT NOT NULL,
     ItemID                  INT NOT NULL,
     PackageTypeID           INT NOT NULL,
-    ItemReqQty              INT NOT NULL CHECK(ItemReqQty > 0),
+    ItemReqQty              INT NOT NULL CHECK (ItemReqQty > 0),
     
     PRIMARY KEY(ItemReqID),
     FOREIGN KEY(ItemID) REFERENCES ITEM(ItemID) ON DELETE RESTRICT,
@@ -153,7 +155,7 @@ CREATE TABLE ITEM_PACKAGED(
     ItemPackagedID          INT AUTO_INCREMENT NOT NULL,
     ItemID                  INT NOT NULL,
     PackageID               INT NOT NULL,
-    ItemPackagedQty         INT NOT NULL CHECK(ItemPackagedQty > 0),
+    ItemPackagedQty         INT NOT NULL CHECK (ItemPackagedQty > 0),
     
     PRIMARY KEY(ItemPackagedID),
     FOREIGN KEY(ItemID) REFERENCES ITEM(ItemID) ON DELETE RESTRICT,
@@ -164,7 +166,7 @@ CREATE TABLE DONATION(
     DonationID               INT AUTO_INCREMENT NOT NULL,
     DonorID                  INT NOT NULL,
     DonationDate             DATE NOT NULL,
-    DonationType             VARCHAR(20) NOT NULL,
+    DonationType             VARCHAR(100) NOT NULL,
     DonationStatus           VARCHAR(20) NOT NULL,
     
     PRIMARY KEY(DonationID),
@@ -174,7 +176,7 @@ CREATE TABLE DONATION(
 CREATE TABLE DONATION_ITEM(
     ItemID                   INT NOT NULL,
     DonationID               INT NOT NULL,
-    DonationItemQty          INT NOT NULL CHECK(DonationItemQty > 0),
+    DonationItemQty          INT NOT NULL CHECK (DonationItemQty > 0),
     DonationItemExpDate      DATE NOT NULL,
     
     PRIMARY KEY(ItemID, DonationID),
@@ -185,8 +187,9 @@ CREATE TABLE DONATION_ITEM(
 -- INSERT STATEMENTS
 
 INSERT INTO VOLUNTEER(VolFName, VolLName, VolPhone, VolEmail, VolEmerContName, VolEmerContPhone) VALUES
-('John', 'Doe', '1234567890', 'john.doe@email.com', 'Jane Doe', '0987654321'),
-('Alice', 'Smith', '2345678901', 'alice.smith@email.com', 'Bob Smith', '1098765432');
+('Sam', 'Garner', '9712647263', 'sammy222@outlook.com', 'Tiffany Garner', '9716284632'),
+('John', 'Doe', '1234567890', 'john.doe@gmail.com', 'Jane Doe', '0987654321'),
+('Alice', 'Smith', '2345678901', 'alice.smith@hotmail.com', 'Bob Smith', '1098765432');
 
 INSERT INTO V_ROLE(RoleDesc) VALUES
 ('Collect'),
@@ -195,12 +198,16 @@ INSERT INTO V_ROLE(RoleDesc) VALUES
 ('Distribute');
 
 INSERT INTO CLIENT(ClientFName, ClientLName, ClientDOB, ClientPhoneNum, ClientAddUnit, ClientAddStreet, ClientAddCity, ClientAddState, ClientAddZIP, ClientHouseholdSize, ClientRegDate) VALUES
-('Michael', 'Johnson', '1985-03-15', '3456789012', 'Apt 1', '123 Main St', 'Anytown', 'OK', '12345', 4, '2023-01-01'),
-('Emily', 'Davis', '1990-07-22', '4567890123', NULL, '456 Oak Ave', 'Othertown', 'TX', '67890', 1, '2023-01-01');
+('Michael', 'Johnson', '1985-03-15', '3456789012', 'Apt 1', '123 Main St', 'Polic', 'OK', '12345', 4, '2023-01-01'),
+('Emily', 'Davis', '1990-07-22', '4567890123', NULL, '456 Oak Ave', 'Allen', 'TX', '67890', 1, '2023-01-01');
 
 INSERT INTO DIS_EVENT(EventName, EventLocUnit, EventLocStreet, EventLocCity, EventLocState, EventLocZIP, EventDate, EventStartT, EventEndT) VALUES
-('Food Drive', 'Suite 100', '789 Pine Rd', 'Sometown', 'OK', '54321', '2026-02-15', '10:00:00', '14:00:00'),
-('Community Meal', NULL, '321 Maple St', 'Yourtown', 'TX', '98765', '2026-03-10', '12:00:00', '16:00:00');
+('Food Drive', 'Suite 100', '789 Pine Rd', 'Polic', 'OK', '54321', '2026-02-15', '10:00:00', '14:00:00'),
+('Community Meal', NULL, '123 Maple St', 'Allen', 'TX', '98765', '2026-03-10', '12:00:00', '16:00:00');
+
+INSERT INTO ATTENDEE(ClientID, EventID, AttendeeCheckInT) VALUES
+('1','1','11:15:00'),
+('2','2','12:45:00');
 
 INSERT INTO PACKAGE_TYPE(PackageTypeName, PackageTypeDesc, PackageIntendHouseSize) VALUES
 ('Single Adult Package', 'Package for a single adult household.', 1),
@@ -232,7 +239,8 @@ INSERT INTO ASSIGNMENT(VolunteerID, RoleID) VALUES
 (2,4);
 
 INSERT INTO DISTRIBUTION(DistDate, DistNotes, EventID, ClientID, DistCheckOutT) VALUES
-('2026-02-15','Given a family of 4 package','1','1','12:45:00');
+('2026-02-15','Given a family of 4 package','1','1','12:45:00'),
+('2026-03-10','Given a single adult package', '2', '2', '13:32:00');
 
 INSERT INTO PACKAGE(PackageAssemDate, PackageDesc, PackageStatus, PackageTypeID, DistID) VALUES
 ('2026-01-25', 'Family of 4 package', 'Distributed', '2', '1'),
@@ -263,7 +271,9 @@ INSERT INTO ITEM_PACKAGED(ItemID, ItemPackagedQty, PackageID) VALUES
 ('5', '2', '2');
 
 INSERT INTO DONATION(DonorID, DonationDate, DonationType, DonationStatus) VALUES
-('2', '2025-12-01', 'Canned Goods - Green Beans', 'Processed');
+('2', '2025-12-01', 'Canned Goods - Green Beans', 'Processed'),
+('4', '2025-12-10', 'PB box of 20 jars', 'Processing');
 
 INSERT INTO DONATION_ITEM(DonationID, ItemID, DonationItemQty, DonationItemExpDate) VALUES
-('1', '1', '80', '2030-10-12');
+('1', '1', '80', '2030-10-12'),
+('2', '5', '20', '2030-12-01');
