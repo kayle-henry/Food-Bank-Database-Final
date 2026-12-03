@@ -87,7 +87,7 @@ CREATE TABLE DONOR(
 CREATE TABLE SHIFT(
     ShiftID                 INT AUTO_INCREMENT NOT NULL,
     ShiftDate               DATE NOT NULL,
-    ShiftHours              INT NOT NULL CHECK (ShiftHours > 0),
+    ShiftTimeInMin          INT NOT NULL CHECK (ShiftTimeInMin > 0),
     RoleID                  INT NOT NULL,
 
     PRIMARY KEY(ShiftID),
@@ -227,11 +227,11 @@ INSERT INTO DONOR(DonorName, DonorType, DonorContName, DonorContPhone) VALUES
 ('Sams sands', 'Business', 'Sam Jr', '6945327885'),
 ('Mr.TaxWriteOff', 'Individual', 'Mr.TaxWriteOff', '9999999999');
 
-INSERT INTO SHIFT(ShiftDate, ShiftHours, RoleID) VALUES
-('2026-12-18', '4', '1'),
-('2026-12-19', '4', '2'),
-('2026-12-20', '4', '3'),
-('2026-12-21', '4', '4');
+INSERT INTO SHIFT(ShiftDate, ShiftTimeInMin, RoleID) VALUES
+('2026-12-18', '240', '1'),
+('2026-12-19', '240', '2'),
+('2026-12-20', '240', '3'),
+('2026-12-21', '240', '4');
 
 INSERT INTO ASSIGNMENT(VolunteerID, RoleID) VALUES
 (1,1),
